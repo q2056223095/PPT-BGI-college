@@ -18,11 +18,11 @@ PPT Master turns source material into natively editable DrawingML PPTX.
 
 ## Required Conventions
 
-- **Style rules**: follow [`docs/rules/`](docs/rules/) when editing prompts under `skills/ppt-master/references/`, Python under `skills/ppt-master/scripts/`, or prose.
-- **Prompt layers & ownership**: follow [`docs/rules/prompt-layers.md`](docs/rules/prompt-layers.md) and [`docs/rules/ownership.md`](docs/rules/ownership.md) (one owner per cross-file rule in [`docs/rules/rule-owners.md`](docs/rules/rule-owners.md); craft and minimal authoring contract in prompts, enforced grammar and importer behavior in [`scripts/docs/`](skills/ppt-master/scripts/docs/)).
-- **Markdown language**: follow [`docs/rules/language.md`](docs/rules/language.md) — one language per file matching its siblings; non-English text in an English file only as quoted content (trigger text, sample values, rendered labels, proper nouns), never as rule wording. Never hard-code chat reply language.
+- **Style rules**: keep prompts under `skills/ppt-master/references/`, Python under `skills/ppt-master/scripts/`, and prose consistent with their surrounding files.
+- **Prompt layers & ownership**: one owner per cross-file rule; craft and minimal authoring contract in prompts, enforced grammar and importer behavior in [`scripts/docs/`](skills/ppt-master/scripts/docs/).
+- **Markdown language**: one language per file matching its siblings; non-English text in an English file only as quoted content (trigger text, sample values, rendered labels, proper nouns), never as rule wording. Never hard-code chat reply language.
 
 ## Compatibility Boundary
 
-- This repository is a workflow/skill package, not an app scaffold. Do not create `.worktrees/`, CI, or mandatory branches unless requested. Tests live only in `skills/ppt-master/scripts/tests/` ([`docs/rules/code-style.md`](docs/rules/code-style.md) §11).
+- This repository is a workflow/skill package, not an app scaffold. Do not create `.worktrees/`, CI, or mandatory branches unless requested. Tests live only in `skills/ppt-master/scripts/tests/`.
 - On conflict with a generic coding skill, [`skills/ppt-master/SKILL.md`](skills/ppt-master/SKILL.md) wins inside this repository.
