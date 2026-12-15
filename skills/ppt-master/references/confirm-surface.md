@@ -21,7 +21,7 @@ Show the audience, communication purpose and desired audience outcome, and templ
 | Flask is unavailable, or execution lacks a browser or forwarded port the user can access | Run both stages in chat immediately. |
 | Otherwise | Use the browser confirmation page. |
 
-- **Chat Stage-1 listing**: draft the communication recommendation before reading indexes ([`routing.md`](../workflows/routing.md) §7), then present it with `free_design` vs `templates` (ordinary requests recommend the indexed `bgi-education-center` brand when available; explicit user direction and source appearance constraints take precedence).
+- **Chat Stage-1 listing**: draft the communication recommendation before reading indexes, then present it with `free_design` vs `templates` following [Stage-1 template selection](../workflows/routing.md#7-template-selection-boundary) and applicable source appearance constraints.
 - **Always-on Stage-1 chat handoff (UI branch)**: after writing `recommendations.stage1.json` (with `template_options`) and starting the daemon, immediately post the live URL + a compact localized summary of Stage-1 recommendations and template mode (blank prose as "not specified") + one note that the user may confirm/revise in chat if the page did not open; only then run `--wait-only --wait-stage stage1`. Silence confirms nothing.
 - **In-run UI → chat switch (or launch failure/timeout)**: interrupt any active wait, run `server.py <project_path> --shutdown` if the server may be live, re-check persisted receipts once (`result.json` + matching `template_selection.json` for Stage 1; `result.json` for Stage 2; unsubmitted drafts do not count), then finish remaining stages in chat without relaunching.
 

@@ -12,11 +12,11 @@
 
 | 定制项 | 说明 |
 | --- | --- |
-| 默认品牌 | 每次生成的第 1 阶段确认页默认进入「使用模板」，并预选 `bgi-education-center`（华大教育中心）品牌 |
+| 默认品牌 | 未指定设计方式或模板时，第 1 阶段预选 `bgi-education-center`（华大教育中心）品牌 |
 | 品牌模板 | `skills/ppt-master/templates/brands/bgi-education-center/`：品牌色、华大造福字体、Logo、固定页脚版权行 |
 | 关闭自动更新 | `scripts/update_repo.py` 已停用，避免上游更新覆盖本地定制 |
 
-默认品牌**不是硬锁定**：确认页仍可手动改选其他模板或自由设计。若某次生成显式指定了别的模板工作区，则不会强行叠加华大教育品牌。
+如果你明确指定自由设计或其他模板，确认页会按你的要求初始化。你也可以在确认页上改选。
 
 ## 快速开始
 
@@ -26,7 +26,7 @@
 - 依赖见 `requirements.txt`
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 用法
@@ -36,6 +36,8 @@ pip install -r requirements.txt
 > 用华大教育PPT助手做一份 PPT，材料在 xxx
 
 在 Codex 中打开仓库根目录后，只上传 Word 或 PDF 也会启动默认流程。制作前先确认**给谁看、希望达到什么目的、采用什么模板**，再确认设计方向。确认页打不开、缺少 Flask 或在无法访问本地页面的云环境运行时，会在聊天中提供选项并等待回复。即使选择快速生成，也须先确认一次。可在 Codex 的技能列表里选择 `bgi-ppt-assistant` 显式启动。
+
+如果提示缺少 Flask，请在 Codex 执行项目脚本使用的 Python 环境中运行上面的安装命令，再运行 `python -m pip show Flask` 检查安装结果。
 
 ## 能力一览
 

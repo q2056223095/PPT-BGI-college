@@ -54,7 +54,7 @@ python3 ${SKILL_DIR}/scripts/project_manager.py import-sources <project_path> [<
 Silent internal prep (no UI, question, receipt, or installation; read only frontmatter needed for kind/canvas of an exact supplied root). Candidates follow [`routing.md`](./routing.md) §7 (raw PPTX is source, not a template workspace).
 
 - Resolve surface under [`confirm-surface.md`](../references/confirm-surface.md).
-- **UI branch**: embed `template_options` in `recommendations.stage1.json` (`schema_version: 1`, `phase: "template"`, UI `lang`, `explicit_workspace_roots`, `default_mode`: `templates` if explicit template intent or supplied root, else `free_design`; preselect only a sole supplied root). Do not launch yet.
+- **UI branch**: embed `template_options` in `recommendations.stage1.json` (`schema_version: 1`, `phase: "template"`, UI `lang`, `explicit_workspace_roots`, `default_mode`). Set the mode and exact roots using [Stage-1 template selection](routing.md#7-template-selection-boundary). For a recommended and available BGI brand, send `templates` and its indexed absolute root as the sole root. For explicit free design, send `free_design` and an empty root array. The server preselects a sole root. Do not launch yet.
 - **Chat branch**: retain the same candidate boundary in context; create no UI artifact.
 
 ---

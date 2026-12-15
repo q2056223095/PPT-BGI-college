@@ -121,12 +121,6 @@ _TEMPLATE_LIBRARY_CONFIG = {
     'deck': ('decks', 'decks_index.json'),
 }
 
-# 华大教育定制版：强制默认品牌。
-# 每次生成的第 1 阶段确认页默认进入“使用模板”，并预选本机构品牌；
-# 用户仍可在页面上手动改选其他模板或自由设计。
-FORK_DEFAULT_BRAND_ID = 'bgi-education-center'
-FORK_DEFAULT_BRAND_KEY = f'library:brand:{FORK_DEFAULT_BRAND_ID}'
-FORK_FORCE_DEFAULT_BRAND = True
 _TEMPLATE_KIND_LINE_RE = re.compile(
     r'''kind\s*:\s*(?:'([^']*)'|"([^"]*)"|([A-Za-z][A-Za-z0-9_-]*))'''
     r'''\s*(?:#.*)?\Z'''
@@ -520,18 +514,11 @@ def _build_template_options(
     # a multi-kind root whose kinds compose rather than compete. Several roots
     # remain unselected candidates until the user chooses a combination.
     preselected_keys = suggested_keys if len(explicit_roots) == 1 else []
-    default_mode = source['default_mode']
-
-    # 华大教育定制版：未显式指定工作区时，强制默认本机构品牌。
-    if FORK_FORCE_DEFAULT_BRAND and not explicit_roots:
-        if FORK_DEFAULT_BRAND_KEY in candidates:
-            default_mode = 'templates'
-            preselected_keys = [FORK_DEFAULT_BRAND_KEY]
 
     response = {
         'schema_version': TEMPLATE_SCHEMA_VERSION,
         'phase': 'template',
-        'default_mode': default_mode,
+        'default_mode': source['default_mode'],
         'library': library,
         'explicit': explicit,
         'preselected_keys': preselected_keys,

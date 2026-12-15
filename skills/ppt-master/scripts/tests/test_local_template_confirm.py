@@ -85,6 +85,25 @@ class LocalTemplateConfirmationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.get_json())
         return response.get_json()['template_options']
 
+    def test_bgi_brand_respects_stage1_mode_and_requested_template(self) -> None:
+        bgi = self._add('brand', 'bgi-education-center', 'builtin')
+        other = self._add('brand', 'other', 'builtin')
+        cases = (
+            ('free_design', [], []),
+            ('templates', [], []),
+            ('templates', [str(bgi)], ['library:brand:bgi-education-center']),
+            ('templates', [str(other)], ['library:brand:other']),
+        )
+        for mode, roots, expected_keys in cases:
+            with self.subTest(mode=mode, roots=roots):
+                self.recommendation['template_options'].update(
+                    default_mode=mode, explicit_workspace_roots=roots,
+                )
+                self._write_stage1()
+                options = self._options()
+                self.assertEqual(options['default_mode'], mode)
+                self.assertEqual(options['preselected_keys'], expected_keys)
+
     def test_discover_both_layers_and_preselect_exact_local_root_without_writes(self) -> None:
         for kind in register_template.KIND_CONFIG:
             self._add(kind, f'bundled_{kind}', 'builtin')

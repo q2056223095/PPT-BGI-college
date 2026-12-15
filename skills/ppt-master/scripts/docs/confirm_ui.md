@@ -95,8 +95,9 @@ separate artifact from the Strategist contract. Its files live under
 - `schema_version` is exactly `1`; `phase` is exactly `template`.
 - `lang` is optional, but when present it is a non-empty UI-language string.
 - `default_mode` is required and is exactly `free_design` or `templates`.
-  Ordinary requests use `free_design`; explicit template intent or any supplied
-  exact root uses `templates`. It initializes the UI but never locks the user.
+  The caller follows [Stage-1 template selection](../../workflows/routing.md#7-template-selection-boundary)
+  and sends the recommended BGI brand as a sole exact root when applicable.
+  The server preserves the supplied mode. The user can change it in the UI.
 - `explicit_workspace_roots` is required even when empty. Every item is a
   unique absolute path resolving to an existing directory with a library
   `templates/design_spec.md`, one or more project-qualified
