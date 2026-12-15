@@ -2,19 +2,28 @@
 
 Surface selection, UI→chat handoff/switch, and exact payload shapes for Strategist's two-stage confirmation. Server lifecycle, ports, selection sidecars, and progression guards live in [`confirm_ui.md`](../scripts/docs/confirm_ui.md); launch/wait/shutdown commands live in [`generate-pptx.md`](../workflows/generate-pptx.md) Step 4.
 
-## 1. Surface Decision
+## 1. Production Confirmation
+
+Show the audience, communication purpose and desired audience outcome, and template (or preserved source appearance) for the current deck. Offer recommendations the user can approve or change. Wait for explicit approval of the presented choices even when the original request supplies all values, asks for speed, or delegates defaults. An attachment, silence, or another deck's approval is insufficient. Before approval, read and import sources and prepare choices. Begin slide authoring, production asset generation, or export only after the applicable confirmation. Resume with the current deck's valid approval only while the agreed choices still apply. Confirm again for a new deck or when a confirmed choice changes.
+
+- **Default Generate**: follow the two-stage confirmation below. Stage 1 confirms communication and template. Stage 2 confirms design and production. Wait for a user submission or reply at each stage.
+- **Quick, including Quick Beautify and Image to PPTX**: present one compact chat confirmation with the same communication and template fields before production. For Image to PPTX, present preserving the source appearance as the fixed design choice.
+- **Edit Native PPTX**: add these fields to the existing output-plan confirmation and use that single approval.
+- **Chat interaction**: prefer the client's structured question control when available. Otherwise send the questions and options in a chat reply and end the turn pending the user's answer. Ask only once per stage. Confirmations are user actions. Treat draft recommendations, assistant selections, and reconstructed receipts as unconfirmed.
+
+### Default Generate surface
 
 **Mandatory — before any UI command**: resolve the latest explicit surface instruction for this run (sticky: once confirmation runs in chat or switches to chat, keep chat for the rest of the run):
 
 | Latest explicit instruction | Branch |
 |---|---|
-| User explicitly delegates confirmation | Make the Stage-1 contract + template decision, install selection, author all three Stage-2 intents and record the chosen one with reason, then present one complete summary. Do not launch the page or fabricate UI receipts. |
 | User asks/agrees to confirm in chat or declines the page | Run both stages in chat (Stage 1 includes free-design vs templates). Never launch the page or `--wait-only`. |
-| No explicit instruction | Use the browser confirmation page. |
+| Flask is unavailable, or execution lacks a browser or forwarded port the user can access | Run both stages in chat immediately. |
+| Otherwise | Use the browser confirmation page. |
 
-- **Chat/delegated Stage-1 listing**: draft the communication recommendation before reading indexes ([`routing.md`](../workflows/routing.md) §7), then present it with `free_design` vs `templates` (ordinary requests default to `free_design`; explicit template intent or any supplied root defaults to `templates`, preselecting only a sole supplied root).
+- **Chat Stage-1 listing**: draft the communication recommendation before reading indexes ([`routing.md`](../workflows/routing.md) §7), then present it with `free_design` vs `templates` (ordinary requests recommend the indexed `bgi-education-center` brand when available; explicit user direction and source appearance constraints take precedence).
 - **Always-on Stage-1 chat handoff (UI branch)**: after writing `recommendations.stage1.json` (with `template_options`) and starting the daemon, immediately post the live URL + a compact localized summary of Stage-1 recommendations and template mode (blank prose as "not specified") + one note that the user may confirm/revise in chat if the page did not open; only then run `--wait-only --wait-stage stage1`. Silence confirms nothing.
-- **In-run UI → chat switch (or launch failure/timeout)**: interrupt any active wait, run `server.py <project_path> --shutdown`, re-check persisted receipts once (`result.json` + matching `template_selection.json` for Stage 1; `result.json` for Stage 2; unsubmitted drafts do not count), then finish remaining stages in chat without relaunching.
+- **In-run UI → chat switch (or launch failure/timeout)**: interrupt any active wait, run `server.py <project_path> --shutdown` if the server may be live, re-check persisted receipts once (`result.json` + matching `template_selection.json` for Stage 1; `result.json` for Stage 2; unsubmitted drafts do not count), then finish remaining stages in chat without relaunching.
 
 ## 2. `recommendations.stage1.json`
 

@@ -26,7 +26,7 @@
 
 **Hard rule**: Keep detailed Confirm UI behavior here. The Generate route may summarize orchestration, but it should not duplicate the full JSON schema, catalog behavior, or launcher lifecycle.
 
-**Model-facing procedure lives elsewhere**: the surface decision, chat/delegated listing, always-on Stage-1 chat handoff, in-run UI → chat switch, and the authoring shapes of `recommendations.stage1.json`, `recommendations.stage2.json`, and `result.json` are owned by [`confirm-surface.md`](../../references/confirm-surface.md), which the Strategist reads. This document keeps the server lifecycle, the template-selection sidecar, catalogs, the progression guard, and the complete field semantics that the server validates.
+**Model-facing procedure lives elsewhere**: the surface decision, chat listing, always-on Stage-1 chat handoff, in-run UI → chat switch, and the authoring shapes of `recommendations.stage1.json`, `recommendations.stage2.json`, and `result.json` are owned by [`confirm-surface.md`](../../references/confirm-surface.md), which the Strategist reads. This document keeps the server lifecycle, the template-selection sidecar, catalogs, the progression guard, and the complete field semantics that the server validates.
 
 ## `confirm_ui/server.py`
 
@@ -320,7 +320,7 @@ binding. Completed results stay closed until a new round starts.
 In the UI branch, the AI authors Stage 1 without reading candidate indexes or
 workspaces — template facts already in context inform only the canvas and page
 range ([`generate-pptx.md`](../../workflows/generate-pptx.md) Step 4) — then
-launches the combined page. In chat/delegated confirmation it authors the
+launches the combined page. In chat confirmation it authors the
 same communication recommendation before listing template candidates. After
 the one Stage-1 confirmation, the AI installs any selection, completes the
 handoff/equivalent state, then inspects only the project-local template and

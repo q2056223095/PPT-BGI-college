@@ -1,12 +1,12 @@
 ---
-description: One-pass Generate profile for agent-decided preparation, direct SVG authoring, and final PPTX delivery without durable planning or confirmation artifacts.
+description: One chat confirmation followed by direct SVG authoring and PPTX delivery without durable planning artifacts.
 ---
 
 # Quick Generate Profile
 
-> Generate-PPTX profile, not a top-level route: the main agent completes one uninterrupted run without Strategist, Confirm UI, `design_spec.md`, or `spec_lock.md`. Speed removes interaction and durable planning — never source fidelity, resources, or authoring craft.
+> Generate-PPTX profile, not a top-level route: one chat confirmation precedes authoring without Strategist, Confirm UI, `design_spec.md`, or `spec_lock.md`.
 
-**Trigger**: explicit quick/fast request, skip-strategy/confirmation request, or Image to PPTX activation. Page count never triggers or blocks Quick.
+**Trigger**: explicit quick/fast request, skip-strategy request, or Image to PPTX activation. Page count never triggers or blocks Quick.
 
 **Hard rule — Quick paths**: expand every package path from `SKILL_DIR` per tool call; never `cd` or rely on CWD.
 
@@ -14,7 +14,7 @@ description: One-pass Generate profile for agent-decided preparation, direct SVG
 
 ## 1. Profile Boundary
 
-- **Authority & memory**: honor all explicit user constraints; decide everything else directly without pausing (pause only on user interruption or an unresolved hard prerequisite). Decisions live in active context only — no root `design_spec.md`, `spec_lock.md`, or `confirm_ui/` artifacts (losing context restarts a clean Quick run). Artifact roles still follow [`artifact-ownership.md`](../../references/artifact-ownership.md).
+- ⛔ **BLOCKING — chat confirmation**: follow [Production Confirmation](../../references/confirm-surface.md#1-production-confirmation) after reading the source and before production asset creation, slide authoring or export. This gate applies to Quick Beautify and Image to PPTX as well. After approval, honor the confirmed choices and continue with production. Decisions live in active context only — no root `design_spec.md`, `spec_lock.md`, or `confirm_ui/` artifacts (losing context restarts a clean Quick run). Artifact roles still follow [`artifact-ownership.md`](../../references/artifact-ownership.md).
 - **Optional production defaults** (override freely when useful without asking): Speaker Notes, Custom Animations, and Narration Audio start OFF (narration requires notes).
 - **Pre-P01 motion discovery**: evaluate once before P01:
   - Adjacent beats sharing one mental map with a legible delta → author compatible Morph endpoints with recorded partner IDs; enable Custom Animations and load [`animations.md`](../../references/animations.md) before SVG when continuity clarifies orientation.

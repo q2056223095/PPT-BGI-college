@@ -12,6 +12,8 @@ Sole route-selection authority for PPT Master. Pick exactly one top-level route,
 - **No route menus**: when §2 resolves the request, enter it directly. Ask one discriminator question only on an ambiguous existing-deck request: visually regenerate (Generate) or preserve the native deck and edit it (Edit Native PPTX)?
 - **Preconditions**: honor explicit route overrides only when preconditions hold; if a prerequisite is missing, state it and stop that route.
 
+- **Source-only start**: an ordinary uploaded document such as Word or PDF enters Default Generate when the interaction supplies no other requested action. Follow its confirmation before authoring slides.
+
 ## 2. Top-Level Route Matrix
 
 | Route | Request shape | Authority | Preconditions | Mutation & Output |

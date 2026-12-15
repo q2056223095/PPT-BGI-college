@@ -31,6 +31,7 @@ PPT Master is a routed presentation workflow. This entry owns global execution d
 3. Read [`workflows/routing.md`](workflows/routing.md) via `${SKILL_DIR}/workflows/routing.md`.
 4. Select exactly one top-level route and active profile from `routing.md`.
 5. Read only that runtime authority and its triggered supporting files.
+6. For any requested PPTX output, load [Production Confirmation](references/confirm-surface.md#1-production-confirmation) and apply it through the selected runtime before authoring or exporting slides. A source-only upload starts intake unless the user names a different task.
 
 | Selected route / profile | Runtime authority |
 |---|---|

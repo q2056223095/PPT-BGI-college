@@ -55,7 +55,7 @@ Silent internal prep (no UI, question, receipt, or installation; read only front
 
 - Resolve surface under [`confirm-surface.md`](../references/confirm-surface.md).
 - **UI branch**: embed `template_options` in `recommendations.stage1.json` (`schema_version: 1`, `phase: "template"`, UI `lang`, `explicit_workspace_roots`, `default_mode`: `templates` if explicit template intent or supplied root, else `free_design`; preselect only a sole supplied root). Do not launch yet.
-- **Chat / delegated branch**: retain the same candidate boundary in context; create no UI artifact.
+- **Chat branch**: retain the same candidate boundary in context; create no UI artifact.
 
 ---
 
@@ -76,7 +76,7 @@ Read ${SKILL_DIR}/references/canvas-formats.md
 - If `images/` is non-empty, run `python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images` and read `analysis/image_analysis.csv` before planning.
 - If confirmed `delivery_context` is recorded/self-running/video or input is a final/literal narration script, load [`video-design.md`](../references/video-design.md) before Stage 2 and roster authoring.
 
-⛔ **BLOCKING — two-stage confirmation** (unless explicitly delegated; only the user confirms — never fabricate receipts or auto-submit):
+⛔ **BLOCKING — two-stage confirmation**: follow [Production Confirmation](../references/confirm-surface.md#1-production-confirmation). Only the user confirms either stage.
 
 1. **Stage 1 (UI branch)**: write `recommendations.stage1.json` (with `template_options`) without opening candidate specs/prototypes; launch daemon, post the `confirm-surface.md` localized URL + summary handoff, then wait:
    ```bash
@@ -100,7 +100,7 @@ Read ${SKILL_DIR}/references/canvas-formats.md
    python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --wait-only
    python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --shutdown
    ```
-   On UI→chat switch or launch failure, follow `confirm-surface.md` §1. Chat/delegated branches preserve the exact same Stage-1 → install → Stage-2 state without UI files.
+   On UI→chat switch or launch failure, follow `confirm-surface.md` §1. In chat, present Stage 1 and wait for the user's reply before template installation. Present Stage 2 and wait for the user's reply before writing the Design Spec. Both stages preserve the same decisions without UI files.
 
 **Production outcomes** — Resolve Speaker Notes, Custom Animations, and Narration Audio from the latest explicit instruction, then final Stage-2 proactive values, then defaults `true / false / false`. Retain raw fields as evidence. Record effective outcomes and provenance only in `design_spec.md` §I, never in the lock.
 
